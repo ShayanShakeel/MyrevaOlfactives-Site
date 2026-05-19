@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import useCartStore from '../store/cartStore'
+import useToastStore from '../store/toastStore'
 import orderFacade from '../patterns/facade/OrderFacade'
 import paymentConfig from '../config/paymentConfig'
 
@@ -8,13 +9,15 @@ export default function CheckoutPage() {
   const navigate    = useNavigate()
   const items       = useCartStore((s) => s.items)
   const clearCart   = useCartStore((s) => s.clearCart)
+  const addToast    = useToastStore((s) => s.addToast)
+
   const subtotal    = items.reduce(
     (sum, i) => sum + (i.size === '55ml' ? i.price_55ml : i.price_3ml) * i.quantity, 0
   )
   const shippingFee = subtotal >= paymentConfig.shipping.freeAbove ? 0 : paymentConfig.shipping.standard
   const total       = subtotal + shippingFee
 
-  const [form, setForm]   = useState({
+  const [form, setForm] = useState({
     name: '', email: '', phone: '', shippingAddress: '', billingAddress: '', sameAddress: true,
   })
   const [loading, setLoading] = useState(false)
@@ -25,7 +28,7 @@ export default function CheckoutPage() {
     setForm((prev) => ({
       ...prev,
       [name]: type === 'checkbox' ? checked : value,
-      ...(name === 'sameAddress' && checked ? { billingAddress: prev.shippingAddress } : {}),
+      ...(name === 'sameAddress' && checked    ? { billingAddress: prev.shippingAddress } : {}),
       ...(name === 'shippingAddress' && form.sameAddress ? { billingAddress: value } : {}),
     }))
   }
@@ -33,7 +36,6 @@ export default function CheckoutPage() {
   const handleSubmit = async (e) => {
     e.preventDefault()
     setError('')
-    if (items.length === 0) return setError('Your cart is empty.')
     setLoading(true)
     try {
       const customerInfo = {
@@ -43,21 +45,39 @@ export default function CheckoutPage() {
         shippingAddress: form.shippingAddress,
         billingAddress:  form.sameAddress ? form.shippingAddress : form.billingAddress,
       }
-      // ← FACADE PATTERN: one method call, all complexity hidden
+      // ← FACADE PATTERN: one method, all complexity hidden
       const order = await orderFacade.placeOrder(items, customerInfo, clearCart)
+      addToast('Order placed successfully!', 'success', 4000)
       navigate('/order-confirmation', { state: { order } })
     } catch (err) {
-      setError(err.message || 'Something went wrong. Please try again.')
+      const msg = err.message || 'Something went wrong. Please try again.'
+      setError(msg)
+      addToast(msg, 'error')
     } finally {
       setLoading(false)
     }
   }
 
+  // ── Empty cart state ──────────────────────────────────────────
   if (items.length === 0) {
     return (
-      <div className="min-h-screen bg-dark-900 flex flex-col items-center justify-center gap-6">
-        <p className="font-display text-4xl text-silver-600">Your cart is empty</p>
-        <Link to="/catalogue" className="btn-primary">Browse Collection</Link>
+      <div className="min-h-screen bg-dark-900 flex flex-col items-center justify-center gap-6 px-6 relative overflow-hidden">
+        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[500px] rounded-full pointer-events-none"
+          style={{ background: 'radial-gradient(circle, rgba(139,26,26,0.08) 0%, transparent 70%)' }} />
+        <div className="relative z-10 text-center">
+          <svg className="w-16 h-16 text-silver-800 mx-auto mb-6" fill="none" stroke="currentColor" strokeWidth={0.8} viewBox="0 0 24 24">
+            <path strokeLinecap="round" strokeLinejoin="round" d="M15.75 10.5V6a3.75 3.75 0 10-7.5 0v4.5m11.356-1.993l1.263 12c.07.665-.45 1.243-1.119 1.243H4.25a1.125 1.125 0 01-1.12-1.243l1.264-12A1.125 1.125 0 015.513 7.5h12.974c.576 0 1.059.435 1.119 1.007z" />
+          </svg>
+          <p className="font-accent text-[10px] tracking-[0.4em] text-gold-500 uppercase mb-3">Nothing here yet</p>
+          <h2 className="font-display text-4xl text-silver-100 mb-3">Your cart is empty</h2>
+          <p className="font-body text-silver-600 text-sm mb-8 max-w-xs mx-auto leading-relaxed">
+            Add some fragrances to your cart before checking out.
+          </p>
+          <div className="flex gap-3 justify-center">
+            <Link to="/catalogue" className="btn-primary">Browse Collection</Link>
+            <Link to="/wishlist"  className="btn-secondary">View Wishlist</Link>
+          </div>
+        </div>
       </div>
     )
   }
@@ -69,7 +89,7 @@ export default function CheckoutPage() {
       <div className="py-14 border-b border-silver-900/40">
         <div className="max-w-6xl mx-auto px-6 lg:px-12">
           <div className="flex items-center gap-2 mb-5">
-            <Link to="/" className="font-body text-xs text-silver-700 hover:text-silver-400 tracking-widest uppercase transition-colors">Home</Link>
+            <Link to="/"          className="font-body text-xs text-silver-700 hover:text-silver-400 tracking-widest uppercase transition-colors">Home</Link>
             <span className="text-silver-800 text-xs">›</span>
             <Link to="/catalogue" className="font-body text-xs text-silver-700 hover:text-silver-400 tracking-widest uppercase transition-colors">Cart</Link>
             <span className="text-silver-800 text-xs">›</span>
@@ -85,7 +105,7 @@ export default function CheckoutPage() {
         <form onSubmit={handleSubmit}>
           <div className="grid lg:grid-cols-5 gap-12">
 
-            {/* Left — Form */}
+            {/* ── Left — Form ──────────────────────────── */}
             <div className="lg:col-span-3 space-y-8">
 
               {/* Contact Info */}
@@ -125,8 +145,7 @@ export default function CheckoutPage() {
                   value={form.shippingAddress}
                   onChange={handleChange}
                   placeholder="Street address, building, area, city, postal code"
-                  required
-                  rows={3}
+                  required rows={3}
                   className="input-luxury resize-none"
                 />
               </fieldset>
@@ -155,8 +174,7 @@ export default function CheckoutPage() {
                     value={form.billingAddress}
                     onChange={handleChange}
                     placeholder="Billing address"
-                    required
-                    rows={3}
+                    required rows={3}
                     className="input-luxury resize-none"
                   />
                 )}
@@ -189,7 +207,7 @@ export default function CheckoutPage() {
               )}
             </div>
 
-            {/* Right — Order Summary */}
+            {/* ── Right — Order Summary ─────────────── */}
             <div className="lg:col-span-2">
               <div className="sticky top-24 bg-dark-700 border border-silver-900 p-6">
                 <h2 className="font-display text-2xl text-silver-100 mb-6">Order Summary</h2>
@@ -228,7 +246,9 @@ export default function CheckoutPage() {
                   <div className="flex justify-between">
                     <span className="font-body text-sm text-silver-500 tracking-wide">Shipping</span>
                     <span className="font-body text-sm text-silver-300">
-                      {shippingFee === 0 ? <span className="text-gold-500">Free</span> : `Rs ${shippingFee.toLocaleString()}`}
+                      {shippingFee === 0
+                        ? <span className="text-gold-500">Free</span>
+                        : `Rs ${shippingFee.toLocaleString()}`}
                     </span>
                   </div>
                   {shippingFee > 0 && (
@@ -246,11 +266,21 @@ export default function CheckoutPage() {
                   <p className="font-body text-[10px] text-silver-700 mt-1 text-right">PKR</p>
                 </div>
 
+                {/* Submit button with spinner */}
                 <button
                   type="submit"
                   disabled={loading}
-                  className="btn-primary w-full py-4 disabled:opacity-50 disabled:cursor-not-allowed"
+                  className="btn-primary w-full py-4 disabled:opacity-60 disabled:cursor-not-allowed flex items-center justify-center gap-3"
                 >
+                  {loading && (
+                    <svg
+                      className="w-4 h-4 animate-spin text-silver-300 shrink-0"
+                      fill="none" viewBox="0 0 24 24"
+                    >
+                      <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4" />
+                      <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z" />
+                    </svg>
+                  )}
                   {loading ? 'Placing Order...' : 'Place Order'}
                 </button>
 
@@ -259,7 +289,6 @@ export default function CheckoutPage() {
                 </Link>
               </div>
             </div>
-
           </div>
         </form>
       </div>

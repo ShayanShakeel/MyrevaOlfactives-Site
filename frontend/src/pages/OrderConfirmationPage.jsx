@@ -12,13 +12,12 @@ export default function OrderConfirmationPage() {
   return (
     <div className="bg-dark-900 min-h-screen">
 
-      {/* ── Success Banner ────────────────────────────────────── */}
+      {/* ── Success Banner ──────────────────────────────── */}
       <div className="bg-maroon-gradient border-b border-maroon-700/50 py-12 text-center relative overflow-hidden">
         <div className="absolute inset-0 opacity-[0.03]"
           style={{ backgroundImage: `url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")` }}
         />
         <div className="relative z-10">
-          {/* Success icon */}
           <div className="inline-flex items-center justify-center w-16 h-16 border-2 border-gold-500/60 rounded-full mb-4 bg-dark-900/30">
             <svg className="w-8 h-8 text-gold-400" fill="none" stroke="currentColor" strokeWidth={1.5} viewBox="0 0 24 24">
               <path strokeLinecap="round" strokeLinejoin="round" d="M4.5 12.75l6 6 9-13.5" />
@@ -31,13 +30,18 @@ export default function OrderConfirmationPage() {
           <p className="font-body text-silver-400 text-sm mt-3 tracking-wider">
             Confirmation #{order.orderId}
           </p>
+          {/* Status pill */}
+          <div className="inline-flex items-center gap-2 mt-4 px-4 py-1.5 border border-yellow-700/50 bg-yellow-900/20">
+            <span className="w-1.5 h-1.5 rounded-full bg-yellow-500 animate-pulse" />
+            <span className="font-accent text-[9px] tracking-[0.3em] text-yellow-500 uppercase">Pending Payment</span>
+          </div>
         </div>
       </div>
 
       <div className="max-w-5xl mx-auto px-6 lg:px-12 py-12">
         <div className="grid lg:grid-cols-3 gap-8">
 
-          {/* ── LEFT — Main confirmation ───────────────────── */}
+          {/* ── LEFT — Main confirmation ─────────────── */}
           <div className="lg:col-span-2 space-y-6">
 
             {/* Map */}
@@ -118,7 +122,7 @@ export default function OrderConfirmationPage() {
               </div>
             </div>
 
-            {/* Order details */}
+            {/* Order details grid */}
             <div className="bg-dark-700 border border-silver-900 p-6">
               <h3 className="font-display text-xl text-silver-100 mb-5">Order Details</h3>
               <div className="grid grid-cols-2 md:grid-cols-4 gap-5">
@@ -138,16 +142,12 @@ export default function OrderConfirmationPage() {
 
             {/* Actions */}
             <div className="flex flex-wrap gap-3">
-              <Link to="/catalogue" className="btn-primary flex-1 text-center py-3">
-                Continue Shopping
-              </Link>
-              <Link to="/orders" className="btn-secondary flex-1 text-center py-3">
-                View All Orders
-              </Link>
+              <Link to="/catalogue" className="btn-primary flex-1 text-center py-3">Continue Shopping</Link>
+              <Link to="/orders"    className="btn-secondary flex-1 text-center py-3">View All Orders</Link>
             </div>
           </div>
 
-          {/* ── RIGHT — Order summary ──────────────────────── */}
+          {/* ── RIGHT — Order summary ──────────────── */}
           <div className="space-y-4">
 
             {/* Items */}
@@ -182,7 +182,9 @@ export default function OrderConfirmationPage() {
                 <div className="flex justify-between">
                   <span className="font-body text-silver-600">Shipping</span>
                   <span className="font-body text-silver-400">
-                    {order.shippingFee === 0 ? <span className="text-gold-500">Free</span> : `Rs ${order.shippingFee?.toLocaleString()}`}
+                    {order.shippingFee === 0
+                      ? <span className="text-gold-500">Free</span>
+                      : `Rs ${order.shippingFee?.toLocaleString()}`}
                   </span>
                 </div>
                 <div className="flex justify-between pt-3 border-t border-silver-900">
@@ -197,9 +199,7 @@ export default function OrderConfirmationPage() {
             <div className="bg-dark-700 border border-gold-500/30 p-5 text-center">
               <p className="font-accent text-[9px] tracking-[0.4em] text-gold-500 uppercase mb-2">Order ID</p>
               <p className="font-display text-2xl text-silver-100 tracking-wider">{order.orderId}</p>
-              <p className="font-body text-[10px] text-silver-700 mt-2">
-                Keep this ID for your records
-              </p>
+              <p className="font-body text-[10px] text-silver-700 mt-2">Keep this ID for your records</p>
             </div>
           </div>
         </div>

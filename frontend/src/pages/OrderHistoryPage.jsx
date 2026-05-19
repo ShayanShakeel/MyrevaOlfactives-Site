@@ -3,25 +3,43 @@ import { Link } from 'react-router-dom'
 import api from '../utils/api'
 import useAuthStore from '../store/authStore'
 
+// ── Status badge config ───────────────────────────────────────────
+const STATUS = {
+  pending:    { label: 'Pending Payment', color: 'border-yellow-700/50 bg-yellow-900/20 text-yellow-500' },
+  paid:       { label: 'Payment Received', color: 'border-green-700/50 bg-green-900/20 text-green-400' },
+  dispatched: { label: 'Dispatched',       color: 'border-blue-700/50 bg-blue-900/20 text-blue-400' },
+  delivered:  { label: 'Delivered',        color: 'border-gold-500/50 bg-gold-900/10 text-gold-400' },
+  cancelled:  { label: 'Cancelled',        color: 'border-maroon-700/50 bg-maroon-900/20 text-maroon-400' },
+}
+
+function StatusBadge({ status }) {
+  const cfg = STATUS[status] || STATUS.pending
+  return (
+    <div className={`px-3 py-1 border ${cfg.color}`}>
+      <span className="font-accent text-[9px] tracking-[0.25em] uppercase">{cfg.label}</span>
+    </div>
+  )
+}
+
 export default function OrderHistoryPage() {
-  const [orders,  setOrders]  = useState([])
-  const [loading, setLoading] = useState(true)
-  const [error,   setError]   = useState('')
+  const [orders,   setOrders]   = useState([])
+  const [loading,  setLoading]  = useState(true)
+  const [error,    setError]    = useState('')
   const [expanded, setExpanded] = useState(null)
   const user = useAuthStore((s) => s.user)
 
   useEffect(() => {
-    const fetch = async () => {
+    const fetchOrders = async () => {
       try {
         const { data } = await api.get('/orders')
         setOrders(data)
-      } catch (err) {
+      } catch {
         setError('Could not load orders. Please try again.')
       } finally {
         setLoading(false)
       }
     }
-    fetch()
+    fetchOrders()
   }, [])
 
   return (
@@ -37,13 +55,25 @@ export default function OrderHistoryPage() {
           </div>
           <p className="section-subtitle mb-3">Account</p>
           <h1 className="section-title">Order <em>History</em></h1>
-          {user && <p className="font-body text-sm text-silver-600 mt-3">{user.name} · {user.email}</p>}
+          {user && (
+            <p className="font-body text-sm text-silver-600 mt-3">{user.name} · {user.email}</p>
+          )}
           <div className="gold-divider mt-5" />
+
+          {/* Status legend */}
+          <div className="flex flex-wrap gap-3 mt-6">
+            {Object.entries(STATUS).map(([key, { label, color }]) => (
+              <div key={key} className={`px-3 py-1 border ${color} opacity-70`}>
+                <span className="font-accent text-[8px] tracking-[0.2em] uppercase">{label}</span>
+              </div>
+            ))}
+          </div>
         </div>
       </div>
 
       <div className="max-w-4xl mx-auto px-6 lg:px-12 py-12">
 
+        {/* Loading */}
         {loading && (
           <div className="flex items-center justify-center py-20">
             <div className="flex flex-col items-center gap-4">
@@ -53,12 +83,14 @@ export default function OrderHistoryPage() {
           </div>
         )}
 
+        {/* Error */}
         {error && (
           <div className="border border-maroon-700 bg-maroon-900/20 px-5 py-4 text-center">
             <p className="font-body text-sm text-maroon-400">{error}</p>
           </div>
         )}
 
+        {/* Empty */}
         {!loading && !error && orders.length === 0 && (
           <div className="flex flex-col items-center justify-center py-24 gap-5 text-center">
             <svg className="w-14 h-14 text-silver-800" fill="none" stroke="currentColor" strokeWidth={0.8} viewBox="0 0 24 24">
@@ -72,6 +104,7 @@ export default function OrderHistoryPage() {
           </div>
         )}
 
+        {/* Order list */}
         {!loading && orders.length > 0 && (
           <div className="space-y-4">
             <p className="font-body text-sm text-silver-600 tracking-wider mb-6">
@@ -79,8 +112,10 @@ export default function OrderHistoryPage() {
             </p>
 
             {orders.map((order) => (
-              <div key={order._id} className="bg-dark-700 border border-silver-900 hover:border-maroon-700/50 transition-colors duration-300">
-
+              <div
+                key={order._id}
+                className="bg-dark-700 border border-silver-900 hover:border-silver-800 transition-colors duration-300"
+              >
                 {/* Order header row */}
                 <button
                   onClick={() => setExpanded(expanded === order._id ? null : order._id)}
@@ -90,7 +125,8 @@ export default function OrderHistoryPage() {
                     {/* Thumbnail strip */}
                     <div className="flex -space-x-2">
                       {order.items?.slice(0, 3).map((item, i) => (
-                        <div key={i} className="w-10 h-10 bg-dark-600 border border-silver-900 flex items-center justify-center"
+                        <div key={i}
+                          className="w-10 h-10 bg-dark-600 border border-silver-900 flex items-center justify-center"
                           style={{ zIndex: 3 - i }}>
                           <img src={item.image} alt={item.name} className="w-7 h-7 object-contain" />
                         </div>
@@ -101,22 +137,26 @@ export default function OrderHistoryPage() {
                         </div>
                       )}
                     </div>
+
                     <div>
                       <p className="font-accent text-xs tracking-[0.3em] text-gold-500">{order.orderId}</p>
                       <p className="font-body text-xs text-silver-600 mt-0.5">
-                        {new Date(order.placedAt).toLocaleDateString('en-PK', { day: 'numeric', month: 'long', year: 'numeric' })}
+                        {new Date(order.placedAt).toLocaleDateString('en-PK', {
+                          day: 'numeric', month: 'long', year: 'numeric',
+                        })}
                       </p>
                     </div>
                   </div>
 
-                  <div className="flex items-center gap-6">
+                  <div className="flex items-center gap-4">
                     <div className="text-right md:text-left">
                       <p className="font-body text-[10px] text-silver-700 tracking-widest uppercase">Total</p>
                       <p className="font-display text-lg text-silver-100">Rs {order.total?.toLocaleString()}</p>
                     </div>
-                    <div className="px-3 py-1 border border-maroon-700/50 bg-maroon-900/20">
-                      <span className="font-accent text-[9px] tracking-[0.25em] text-maroon-400 uppercase">Pending Payment</span>
-                    </div>
+
+                    {/* ── Status badge — reads live from DB ── */}
+                    <StatusBadge status={order.status || 'pending'} />
+
                     <svg
                       className={`w-4 h-4 text-silver-600 transition-transform duration-300 shrink-0 ${expanded === order._id ? 'rotate-180' : ''}`}
                       fill="none" stroke="currentColor" strokeWidth={2} viewBox="0 0 24 24">
@@ -140,12 +180,14 @@ export default function OrderHistoryPage() {
                             <p className="font-display text-sm text-silver-200">{item.name}</p>
                             <p className="font-body text-xs text-silver-600">{item.size} × {item.quantity}</p>
                           </div>
-                          <p className="font-body text-sm text-silver-400">Rs {(item.price * item.quantity).toLocaleString()}</p>
+                          <p className="font-body text-sm text-silver-400">
+                            Rs {(item.price * item.quantity).toLocaleString()}
+                          </p>
                         </div>
                       ))}
                     </div>
 
-                    {/* Details grid */}
+                    {/* Customer details */}
                     <div className="grid grid-cols-2 md:grid-cols-3 gap-4 pt-4 border-t border-silver-900">
                       {[
                         { label: 'Contact',  value: order.customerInfo?.email },
@@ -159,7 +201,7 @@ export default function OrderHistoryPage() {
                       ))}
                     </div>
 
-                    {/* Total row */}
+                    {/* Totals */}
                     <div className="flex flex-wrap gap-x-6 gap-y-1 pt-3 border-t border-silver-900">
                       {[
                         { label: 'Subtotal', value: `Rs ${order.subtotal?.toLocaleString()}` },
@@ -168,9 +210,18 @@ export default function OrderHistoryPage() {
                       ].map(({ label, value, highlight }) => (
                         <div key={label} className="flex gap-2 items-baseline">
                           <span className="font-body text-[10px] text-silver-700 tracking-wider uppercase">{label}:</span>
-                          <span className={`font-body text-sm ${highlight ? 'text-gold-500 font-medium' : 'text-silver-400'}`}>{value}</span>
+                          <span className={`font-body text-sm ${highlight ? 'text-gold-500 font-medium' : 'text-silver-400'}`}>
+                            {value}
+                          </span>
                         </div>
                       ))}
+                    </div>
+
+                    {/* How to update status note */}
+                    <div className="border border-silver-900/50 bg-dark-800 p-4">
+                      <p className="font-body text-[10px] text-silver-700 leading-relaxed">
+                        <span className="text-gold-500/70 font-medium">Admin note:</span> To update this order's status, go to MongoDB Atlas → Browse Collections → orders → find <span className="text-silver-500">{order.orderId}</span> → edit the <span className="text-silver-500">status</span> field to <span className="text-silver-500">"paid"</span>, <span className="text-silver-500">"dispatched"</span>, or <span className="text-silver-500">"delivered"</span>.
+                      </p>
                     </div>
                   </div>
                 )}

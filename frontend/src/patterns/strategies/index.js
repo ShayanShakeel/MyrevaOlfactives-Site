@@ -46,7 +46,11 @@ export class CategoryFilter {
     this.category = category
   }
   execute(products) {
-    return products.filter((p) => p.category === this.category)
+    return products.filter((p) => {
+      // Use categories array if available, otherwise fall back to single category
+      const cats = p.categories || [p.category]
+      return cats.includes(this.category)
+    })
   }
 }
 

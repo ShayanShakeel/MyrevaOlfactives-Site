@@ -19,13 +19,20 @@ class CartValidator {
 }
 
 // ── Sub-system 2: OrderIDGenerator ──────────────────────────────
+// Calls the backend counter — returns sequential IDs like MYR-153, MYR-154...
 class OrderIDGenerator {
-  generate() {
-    const chars     = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789'
-    const random    = Array.from({ length: 8 }, () =>
-      chars[Math.floor(Math.random() * chars.length)]
-    ).join('')
-    return `MYR-${random}`
+  async generate() {
+    try {
+      const { data } = await api.get('/counter/next-order-id')
+      return data.orderId          // e.g. "MYR-153"
+    } catch {
+      // Fallback to random if backend is unreachable
+      const chars  = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789'
+      const random = Array.from({ length: 6 }, () =>
+        chars[Math.floor(Math.random() * chars.length)]
+      ).join('')
+      return `MYR-${random}`
+    }
   }
 }
 
@@ -50,12 +57,12 @@ class OrderSummaryBuilder {
     return {
       orderId,
       items: cartItems.map((item) => ({
-        id:       item.id,
-        name:     item.name,
-        image:    item.image,
-        size:     item.size,
-        quantity: item.quantity,
-        price:    item.size === '55ml' ? item.price_55ml : item.price_3ml,
+        id:        item.id,
+        name:      item.name,
+        image:     item.image,
+        size:      item.size,
+        quantity:  item.quantity,
+        price:     item.size === '55ml' ? item.price_55ml : item.price_3ml,
       })),
       subtotal,
       shippingFee,
@@ -70,9 +77,9 @@ class OrderSummaryBuilder {
 // ── Sub-system 5: WhatsAppLinkBuilder ───────────────────────────
 class WhatsAppLinkBuilder {
   build(orderId, total) {
-    const message    = paymentConfig.whatsappMessage(orderId, total)
-    const encoded    = encodeURIComponent(message)
-    const number     = paymentConfig.whatsapp.replace(/\D/g, '')
+    const message = paymentConfig.whatsappMessage(orderId, total)
+    const encoded = encodeURIComponent(message)
+    const number  = paymentConfig.whatsapp.replace(/\D/g, '')
     return `https://wa.me/${number}?text=${encoded}`
   }
 }
@@ -84,8 +91,7 @@ class ApiService {
       const { data } = await api.post('/orders', orderData)
       return data
     } catch (err) {
-      // If backend is unreachable, gracefully fall back (order still shown locally)
-      console.warn('Backend unavailable — order saved locally only.', err.message)
+      console.warn('Backend unavailable — order shown locally only.', err.message)
       return orderData
     }
   }
@@ -103,11 +109,11 @@ class OrderFacade {
   }
 
   async placeOrder(cartItems, customerInfo, clearCart) {
-    // 1. Validate
+    // 1. Validate cart
     this.validator.validate(cartItems)
 
-    // 2. Generate Order ID
-    const orderId = this.idGenerator.generate()
+    // 2. Get next sequential Order ID from backend (e.g. MYR-153)
+    const orderId = await this.idGenerator.generate()
 
     // 3. Calculate subtotal for shipping
     const subtotal = cartItems.reduce(
@@ -128,13 +134,13 @@ class OrderFacade {
     // 5. Persist to backend
     await this.apiService.saveOrder(orderData)
 
-    // 6. Build WhatsApp link
+    // 6. Build WhatsApp confirmation link
     const whatsappLink = this.whatsappBuilder.build(orderId, orderData.total)
 
     // 7. Clear cart
     if (clearCart) clearCart()
 
-    // 8. Return the complete order object to the checkout page
+    // 8. Return complete order object to checkout page
     return { ...orderData, whatsappLink }
   }
 }

@@ -24,6 +24,15 @@ const orderSchema = new mongoose.Schema(
       shippingAddress: String,
       billingAddress:  String,
     },
+
+    // ── Status field ──────────────────────────────────────────────
+    // Change manually in Atlas: "pending" → "paid" → "dispatched" → "delivered"
+    status: {
+      type:    String,
+      enum:    ['pending', 'paid', 'dispatched', 'delivered', 'cancelled'],
+      default: 'pending',
+    },
+
     placedAt: { type: Date, default: Date.now },
   },
   { timestamps: true }

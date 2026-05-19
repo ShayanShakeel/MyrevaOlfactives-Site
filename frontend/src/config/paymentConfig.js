@@ -1,29 +1,28 @@
 // ─────────────────────────────────────────────
 //  Payment Configuration
-//  Replace dummy details with your real account info
 // ─────────────────────────────────────────────
 
 const paymentConfig = {
   accounts: [
     {
-      bank: 'Meezan Bank',
-      accountTitle: 'Myreva Olfactives',
-      accountNumber: '0000-0000000-000',
-      iban: 'PK00MEZN0000000000000000',
+      bank: 'Bank Al Habib',
+      accountTitle: 'Muhammad Shayan Shakeel',
+      accountNumber: '50460081002452019',
+      iban: 'PK83BAHL5046008100245201',
     },
     {
-      bank: 'Easypaisa / JazzCash',
-      accountTitle: 'Myreva Olfactives',
-      accountNumber: '03XX-XXXXXXX',
+      bank: 'NayaPay / Easypaisa / JazzCash',
+      accountTitle: 'Muhammad Shayan Shakeel',
+      accountNumber: '0329-3758981',
       iban: null,
     },
   ],
   whatsapp: '+923293758981',
   whatsappMessage: (orderId, total) =>
-    `Assalam o Alaikum! I have placed an order on Myreva Olfactives.\n\nOrder ID: ${orderId}\nTotal: Rs ${total} PKR\n\nI have transferred the payment. Please confirm my order. 🙏`,
+    `Assalam o Alaikum! I have placed an order on Myreva Olfactives.\n\nOrder ID: ${orderId}\nTotal: Rs ${total} PKR\n\nI have transferred the payment. Here is the proof of payment. Please confirm my order. 🙏`,
   shipping: {
     standard: 200,       // flat shipping fee in PKR
-    freeAbove: 5000,     // free shipping on orders above this amount
+    freeAbove: 4000,     // free shipping on orders above this amount
   },
 }
 

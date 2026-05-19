@@ -12,7 +12,8 @@ const products = [
     description:
       'Step into pure dominance with The Tyrant — a long-lasting oriental amber fragrance that radiates power, richness, and elite luxury. It opens with a bold fusion of boozy rum, citrus brightness, and warm spices, creating an intoxicating first impression. The heart unfolds into a deep blend of dried fruits, white florals, and smoky tobacco, while the base settles into a smooth, resinous mix of vanilla, tonka, and amber woods that feels warm, opulent, and addictive.',
     tagline: 'A masterpiece of amber, spice, and sweetness — crafted for those who command attention effortlessly.',
-    category: 'Homme',
+    category: 'Unisex',
+    categories: ['Unisex', 'Homme'],
     price_55ml: 4000,
     originalPrice_55ml: 4500,
     price_3ml: 300,
@@ -39,7 +40,7 @@ const products = [
     description:
       'A rich oriental glow that feels powerful, luxurious, and deeply addictive. Oud Lantern opens with a warm burst of honeyed spice and citrus brightness, unfolds into a dense heart of rose, saffron, and woody florals, and settles into a deep, long-lasting base of oud, amber, musk, and leather.',
     tagline: 'A bold, statement-making fragrance — dark, sweet, and perfectly unisex with an elite Middle Eastern aura.',
-    category: 'Unisex',
+    category: 'Homme',
     price_55ml: 3500,
     originalPrice_55ml: 3700,
     price_3ml: 250,
@@ -66,6 +67,7 @@ const products = [
       'A radiant burst of citrus harmony that feels like pure luxury in motion. Eternal Chorus opens with a sparkling blend of juicy grapefruit and bergamot, uplifted by a touch of ginger, creating a scent that is fresh, vibrant, and effortlessly elegant.',
     tagline: 'Clean, luminous, and perfectly balanced — a fragrance that feels like sunshine bottled into sophistication.',
     category: 'Unisex',
+    categories: ['Unisex', 'Femme', 'Homme'],
     price_55ml: 3200,
     originalPrice_55ml: 3500,
     price_3ml: 250,
@@ -117,7 +119,8 @@ const products = [
     description:
       'Indulge in a rich, creamy dessert fantasy with Pista Potion — a long-lasting sweet gourmand fragrance that blends nutty indulgence with fluffy sweetness. It opens with a delicious burst of pistachio, hazelnut, and citrusy freshness, melts into a soft fruity-floral heart, and settles into a dreamy base of whipped cream, marshmallow, and warm woods.',
     tagline: 'A perfectly balanced mix of creamy, nutty, and sugary notes — like pistachio gelato with a luxurious twist.',
-    category: 'Femme',
+    category: 'Unisex',
+    categories: ['Unisex', 'Femme', 'Homme'],
     price_55ml: 2500,
     originalPrice_55ml: 2800,
     price_3ml: 250,
@@ -145,6 +148,7 @@ const products = [
       'A refreshing tropical escape in a bottle. Coco Current opens with cool coconut water and green freshness, flows into a creamy coconut heart with a hint of mint, and settles into a smooth woody-musky base that feels clean, beachy, and effortlessly addictive.',
     tagline: 'A perfect blend of fresh, sweet, and creamy — like a luxury island getaway on your skin.',
     category: 'Unisex',
+    categories: ['Unisex', 'Homme'],
     price_55ml: 2500,
     originalPrice_55ml: 2800,
     price_3ml: 250,
@@ -196,7 +200,7 @@ const products = [
     description:
       'An icy blast of freshness that hits instantly. Subzero opens with crisp citrus and juicy apple, flows into a subtly sweet fruity-floral heart, and dries down into a clean musky-woody base that feels cool, fresh, and effortlessly attractive.',
     tagline: 'A perfect balance of freshness and sweetness — like stepping out of an ice-cold shower on a hot day.',
-    category: 'Unisex',
+    category: 'Homme',
     price_55ml: 2200,
     originalPrice_55ml: 2500,
     price_3ml: 200,
