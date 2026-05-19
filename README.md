@@ -1,6 +1,6 @@
 # Myreva Olfactives — E-Commerce Website
 
-> Full-stack e-commerce platform for Myreva Olfactives, a luxury fragrance brand based in Karachi, Pakistan.
+> Full-stack e-commerce platform for Myreva Olfactives, a luxury fragrance brand based in Pakistan.
 
 ## Tech Stack
 
@@ -28,58 +28,6 @@
 - Node.js v18+
 - npm
 - A MongoDB Atlas account (free tier)
-
----
-
-### 1. Clone the repository
-
-```bash
-git clone https://github.com/YOUR_USERNAME/myreva-olfactives.git
-cd myreva-olfactives
-```
-
----
-
-### 2. Set up the Backend
-
-```bash
-cd backend
-npm install
-```
-
-Create your environment file:
-```bash
-cp .env.example .env
-```
-
-Fill in `.env`:
-```
-PORT=5000
-MONGO_URI=your_mongodb_atlas_connection_string
-JWT_SECRET=any_long_random_string
-CLIENT_URL=http://localhost:5173
-```
-
-Start the backend dev server:
-```bash
-npm run dev
-```
-
-Backend runs on → `http://localhost:5000`
-
----
-
-### 3. Set up the Frontend
-
-```bash
-cd ../frontend
-npm install
-npm run dev
-```
-
-Frontend runs on → `http://localhost:5173`
-
-The Vite proxy forwards all `/api` requests to `:5000` automatically.
 
 ---
 
