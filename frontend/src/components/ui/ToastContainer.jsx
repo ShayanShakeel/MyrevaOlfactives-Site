@@ -29,10 +29,10 @@ const icons = {
 }
 
 const styles = {
-  success: 'border-gold-500/60 bg-dark-700 text-gold-400',
-  error:   'border-maroon-600 bg-dark-700 text-maroon-400',
-  info:    'border-silver-700 bg-dark-700 text-silver-300',
-  wishlist:'border-gold-500/60 bg-dark-700 text-gold-400',
+  success: 'border-olive-300 bg-surface text-olive-700',
+  error:   'border-danger-line bg-surface text-danger',
+  info:    'border-line-strong bg-surface text-ink-soft',
+  wishlist:'border-olive-300 bg-surface text-olive-700',
 }
 
 export default function ToastContainer() {
@@ -48,7 +48,7 @@ export default function ToastContainer() {
           className={`
             flex items-center gap-3 px-4 py-3 border
             font-body text-sm tracking-wide
-            shadow-luxury min-w-[220px] max-w-xs
+            shadow-soft min-w-[220px] max-w-xs
             pointer-events-auto cursor-pointer
             animate-slide-in-right
             ${styles[toast.type] || styles.info}

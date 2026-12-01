@@ -9,13 +9,13 @@
 
 export class PriceAscStrategy {
   execute(products) {
-    return [...products].sort((a, b) => a.price_55ml - b.price_55ml)
+    return [...products].sort((a, b) => a.price_50ml - b.price_50ml)
   }
 }
 
 export class PriceDescStrategy {
   execute(products) {
-    return [...products].sort((a, b) => b.price_55ml - a.price_55ml)
+    return [...products].sort((a, b) => b.price_50ml - a.price_50ml)
   }
 }
 

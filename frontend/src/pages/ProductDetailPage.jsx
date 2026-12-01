@@ -10,7 +10,7 @@ export default function ProductDetailPage() {
   const navigate  = useNavigate()
   const product   = products.find((p) => p.id === parseInt(id))
 
-  const [selectedSize, setSelectedSize] = useState('55ml')
+  const [selectedSize, setSelectedSize] = useState('50ml')
   const [qty,          setQty]          = useState(1)
   const [added,        setAdded]        = useState(false)
   const [activeTab,    setActiveTab]    = useState('description')
@@ -24,14 +24,14 @@ export default function ProductDetailPage() {
   if (!product) {
     return (
       <div className="min-h-screen flex flex-col items-center justify-center gap-6">
-        <p className="font-display text-4xl text-silver-600">Fragrance not found</p>
+        <p className="font-display text-4xl text-ink-muted">Fragrance not found</p>
         <Link to="/catalogue" className="btn-primary">Back to Collection</Link>
       </div>
     )
   }
 
-  const price         = selectedSize === '55ml' ? product.price_55ml : product.price_3ml
-  const originalPrice = selectedSize === '55ml' ? product.originalPrice_55ml : null
+  const price         = selectedSize === '50ml' ? product.price_50ml : product.price_3ml
+  const originalPrice = selectedSize === '50ml' ? product.originalPrice_50ml : null
   const onSale        = originalPrice && originalPrice > price
   const savings       = onSale ? originalPrice - price : 0
   const related       = products.filter((p) => p.category === product.category && p.id !== product.id).slice(0, 3)
@@ -60,16 +60,16 @@ export default function ProductDetailPage() {
   }
 
   return (
-    <div className="bg-dark-900 min-h-screen">
+    <div className="bg-canvas min-h-screen">
 
       {/* ── Breadcrumb ─────────────────────────────── */}
       <div className="max-w-7xl mx-auto px-6 lg:px-12 pt-8">
         <div className="flex items-center gap-2">
-          <Link to="/"          className="font-body text-xs text-silver-700 hover:text-silver-400 tracking-widest uppercase transition-colors">Home</Link>
-          <span className="text-silver-800 text-xs">›</span>
-          <Link to="/catalogue" className="font-body text-xs text-silver-700 hover:text-silver-400 tracking-widest uppercase transition-colors">Collection</Link>
-          <span className="text-silver-800 text-xs">›</span>
-          <span className="font-body text-xs text-gold-500 tracking-widest uppercase">{product.name}</span>
+          <Link to="/"          className="font-body text-xs text-ink-muted hover:text-ink tracking-widest uppercase transition-colors">Home</Link>
+          <span className="text-ink-faint text-xs">›</span>
+          <Link to="/catalogue" className="font-body text-xs text-ink-muted hover:text-ink tracking-widest uppercase transition-colors">Collection</Link>
+          <span className="text-ink-faint text-xs">›</span>
+          <span className="font-body text-xs text-olive-600 tracking-widest uppercase">{product.name}</span>
         </div>
       </div>
 
@@ -78,34 +78,21 @@ export default function ProductDetailPage() {
         <div className="grid lg:grid-cols-2 gap-16 items-start">
 
           {/* ── Left: Image ───────────────────────── */}
-          <div className="relative">
-            <div className="absolute inset-4 border border-silver-900/25 pointer-events-none z-10 translate-x-2 translate-y-2" />
-            <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
-              <div className="w-80 h-80 rounded-full"
-                style={{ background: 'radial-gradient(circle, rgba(139,26,26,0.18) 0%, transparent 70%)' }} />
-            </div>
-            <div className="relative bg-dark-700 border border-silver-900 aspect-square flex items-center justify-center overflow-hidden">
+          <div className="relative lg:sticky lg:top-24">
+            <div className="relative bg-sand aspect-[4/5] overflow-hidden">
               <img
                 src={product.image}
                 alt={product.name}
-                className="w-4/5 h-4/5 object-contain transition-transform duration-700 hover:scale-105"
-                style={{ filter: 'drop-shadow(0 20px 60px rgba(139,26,26,0.3))' }}
+                className="w-full h-full object-cover"
               />
               {onSale && (
-                <div className="absolute top-4 left-4 bg-maroon-700 border border-maroon-600 px-3 py-1.5">
-                  <span className="font-accent text-[9px] tracking-[0.3em] text-silver-100 uppercase">
+                <div className="absolute top-4 left-4 bg-olive-600 px-3 py-1.5">
+                  <span className="font-accent text-[10px] font-medium tracking-[0.16em] text-white uppercase">
                     Save Rs {savings.toLocaleString()}
                   </span>
                 </div>
               )}
-              <div className="absolute top-4 right-4">
-                <span className={`category-badge-${product.category.toLowerCase()}`}>{product.category}</span>
-              </div>
             </div>
-            {[['top-0 left-0','border-t border-l'],['top-0 right-0','border-t border-r'],
-              ['bottom-0 left-0','border-b border-l'],['bottom-0 right-0','border-b border-r']].map(([pos,cls]) => (
-              <div key={pos} className={`absolute ${pos} w-8 h-8 ${cls} border-gold-500/25`} />
-            ))}
           </div>
 
           {/* ── Right: Info ───────────────────────── */}
@@ -117,7 +104,7 @@ export default function ProductDetailPage() {
               <button
                 onClick={handleWishlist}
                 className={`flex items-center gap-2 font-body text-xs tracking-[0.2em] uppercase transition-colors duration-200 ${
-                  wishlisted ? 'text-gold-500' : 'text-silver-600 hover:text-gold-500'
+                  wishlisted ? 'text-olive-600' : 'text-ink-muted hover:text-olive-700'
                 }`}
               >
                 <svg className="w-4 h-4" fill={wishlisted ? 'currentColor' : 'none'} stroke="currentColor" strokeWidth={1.5} viewBox="0 0 24 24">
@@ -127,38 +114,34 @@ export default function ProductDetailPage() {
               </button>
             </div>
 
-            <h1 className="font-display text-5xl md:text-6xl text-silver-100 leading-none mb-2">{product.name}</h1>
-            <p className="font-body text-sm text-silver-600 italic tracking-wide mb-5">Inspired by {product.inspiration}</p>
+            <h1 className="font-display text-5xl md:text-6xl text-ink leading-none mb-2">{product.name}</h1>
+            <p className="font-body text-sm text-ink-muted italic tracking-wide mb-5">Inspired by {product.inspiration}</p>
 
-            <div className="flex items-center gap-3 mb-6">
-              <div className="w-10 h-px bg-gold-500" />
-              <span className="text-gold-500/40 text-xs">✦</span>
-              <div className="w-6 h-px bg-gold-500/30" />
-            </div>
+            <div className="w-10 h-px bg-olive-600 mb-6" />
 
             {/* Size Selection */}
             <div className="mb-6">
-              <p className="font-accent text-[10px] tracking-[0.4em] text-silver-500 uppercase mb-3">Select Size</p>
+              <p className="font-accent text-[10px] tracking-[0.22em] text-ink-soft uppercase mb-3">Select Size</p>
               <div className="flex gap-3">
                 <button
-                  onClick={() => setSelectedSize('55ml')}
+                  onClick={() => setSelectedSize('50ml')}
                   className={`flex-1 py-4 px-4 border transition-all duration-300 text-left ${
-                    selectedSize === '55ml' ? 'bg-maroon-900/40 border-maroon-600' : 'border-silver-800 hover:border-silver-600'
+                    selectedSize === '50ml' ? 'bg-olive-50 border-olive-600' : 'border-line-strong hover:border-olive-600'
                   }`}
                 >
-                  <span className="block font-accent text-[10px] tracking-[0.2em] uppercase mb-1.5 text-silver-400">55ml — Full Size</span>
+                  <span className="block font-accent text-[10px] tracking-[0.2em] uppercase mb-1.5 text-ink-soft">50ml — Full Size</span>
                   <div className="flex items-baseline gap-2">
-                    <span className={`font-display text-xl ${selectedSize === '55ml' ? 'text-gold-400' : 'text-silver-300'}`}>
-                      Rs {product.price_55ml.toLocaleString()}
+                    <span className={`font-display text-xl ${selectedSize === '50ml' ? 'text-olive-600' : 'text-ink'}`}>
+                      Rs {product.price_50ml.toLocaleString()}
                     </span>
-                    {product.originalPrice_55ml && (
-                      <span className="font-body text-xs text-silver-700 line-through">
-                        Rs {product.originalPrice_55ml.toLocaleString()}
+                    {product.originalPrice_50ml && (
+                      <span className="font-body text-xs text-ink-muted line-through">
+                        Rs {product.originalPrice_50ml.toLocaleString()}
                       </span>
                     )}
                   </div>
-                  {onSale && selectedSize === '55ml' && (
-                    <span className="block font-body text-[9px] text-maroon-400 tracking-wider mt-1">
+                  {onSale && selectedSize === '50ml' && (
+                    <span className="block font-body text-[11px] text-olive-700 tracking-wider mt-1">
                       You save Rs {savings.toLocaleString()}
                     </span>
                   )}
@@ -167,32 +150,32 @@ export default function ProductDetailPage() {
                 <button
                   onClick={() => setSelectedSize('3ml')}
                   className={`flex-1 py-4 px-4 border transition-all duration-300 text-left ${
-                    selectedSize === '3ml' ? 'bg-maroon-900/40 border-maroon-600' : 'border-silver-800 hover:border-silver-600'
+                    selectedSize === '3ml' ? 'bg-olive-50 border-olive-600' : 'border-line-strong hover:border-olive-600'
                   }`}
                 >
-                  <span className="block font-accent text-[10px] tracking-[0.2em] uppercase mb-1.5 text-silver-400">3ml — Tester</span>
-                  <span className={`font-display text-xl ${selectedSize === '3ml' ? 'text-gold-400' : 'text-silver-300'}`}>
+                  <span className="block font-accent text-[10px] tracking-[0.2em] uppercase mb-1.5 text-ink-soft">3ml — Tester</span>
+                  <span className={`font-display text-xl ${selectedSize === '3ml' ? 'text-olive-600' : 'text-ink'}`}>
                     Rs {product.price_3ml.toLocaleString()}
                   </span>
-                  <span className="block font-body text-[9px] text-silver-700 tracking-wider mt-1">Try before full size</span>
+                  <span className="block font-body text-[9px] text-ink-muted tracking-wider mt-1">Try before full size</span>
                 </button>
               </div>
             </div>
 
             {/* Quantity */}
             <div className="mb-7">
-              <p className="font-accent text-[10px] tracking-[0.4em] text-silver-500 uppercase mb-3">Quantity</p>
+              <p className="font-accent text-[10px] tracking-[0.22em] text-ink-soft uppercase mb-3">Quantity</p>
               <div className="flex items-center gap-5">
-                <div className="flex items-center border border-silver-800">
+                <div className="flex items-center border border-line-strong">
                   <button onClick={() => setQty(Math.max(1, qty - 1))}
-                    className="w-11 h-11 text-silver-400 hover:text-silver-100 hover:bg-dark-600 transition-colors flex items-center justify-center text-lg">−</button>
-                  <span className="w-10 text-center font-body text-sm text-silver-200">{qty}</span>
+                    className="w-11 h-11 text-ink-soft hover:text-ink hover:bg-sand transition-colors flex items-center justify-center text-lg">−</button>
+                  <span className="w-10 text-center font-body text-sm text-ink">{qty}</span>
                   <button onClick={() => setQty(qty + 1)}
-                    className="w-11 h-11 text-silver-400 hover:text-silver-100 hover:bg-dark-600 transition-colors flex items-center justify-center text-lg">+</button>
+                    className="w-11 h-11 text-ink-soft hover:text-ink hover:bg-sand transition-colors flex items-center justify-center text-lg">+</button>
                 </div>
                 <div>
-                  <span className="font-display text-2xl text-gold-500">Rs {(price * qty).toLocaleString()}</span>
-                  {qty > 1 && <span className="font-body text-xs text-silver-600 ml-2">({qty} × Rs {price.toLocaleString()})</span>}
+                  <span className="font-display text-2xl text-olive-600">Rs {(price * qty).toLocaleString()}</span>
+                  {qty > 1 && <span className="font-body text-xs text-ink-muted ml-2">({qty} × Rs {price.toLocaleString()})</span>}
                 </div>
               </div>
             </div>
@@ -202,7 +185,7 @@ export default function ProductDetailPage() {
               <button
                 onClick={handleAddToCart}
                 className={`flex-1 py-4 font-body font-medium tracking-widest uppercase text-xs transition-all duration-400 border ${
-                  added ? 'bg-transparent border-gold-500 text-gold-500' : 'btn-primary'
+                  added ? 'bg-transparent border-olive-600 text-olive-600' : 'btn-primary'
                 }`}
               >
                 {added ? '✓ Added to Cart' : 'Add to Cart'}
@@ -212,23 +195,26 @@ export default function ProductDetailPage() {
               </button>
             </div>
 
-            <p className="font-body text-xs text-silver-700 text-center tracking-wide mb-8">
+            <p className="font-body text-xs text-ink-muted text-center tracking-wide mb-8">
               Pay via bank transfer after checkout · Confirm on WhatsApp
             </p>
 
             {/* Tabs */}
-            <div className="border-t border-silver-900/50">
-              <div className="flex border-b border-silver-900/50">
+            <div className="border-t border-line">
+              <div className="flex border-b border-line">
                 {[
                   { key: 'description', label: 'Description' },
                   { key: 'notes',       label: 'Fragrance Notes' },
                   { key: 'highlights',  label: "Why You'll Love It" },
-                ].map(({ key, label }) => (
+                ]
+                  // hide the notes tab for products that don't have notes yet
+                  .filter((t) => t.key !== 'notes' || ['top', 'heart', 'base'].some((k) => product.notes?.[k]))
+                  .map(({ key, label }) => (
                   <button
                     key={key}
                     onClick={() => setActiveTab(key)}
-                    className={`flex-1 py-3 font-accent text-[9px] tracking-[0.25em] uppercase transition-all duration-200 border-b-2 -mb-px ${
-                      activeTab === key ? 'border-gold-500 text-gold-500' : 'border-transparent text-silver-600 hover:text-silver-400'
+                    className={`flex-1 py-3 font-accent text-[10px] font-medium tracking-[0.18em] uppercase transition-all duration-200 border-b-2 -mb-px ${
+                      activeTab === key ? 'border-olive-600 text-olive-600' : 'border-transparent text-ink-muted hover:text-ink'
                     }`}
                   >
                     {label}
@@ -239,13 +225,13 @@ export default function ProductDetailPage() {
               <div className="pt-6 pb-2 min-h-[140px]">
                 {activeTab === 'description' && (
                   <div className="animate-fade-in">
-                    <p className="font-body text-silver-400 text-sm leading-relaxed font-light mb-4">{product.description}</p>
+                    <p className="font-body text-ink-soft text-sm leading-relaxed mb-4">{product.description}</p>
                     {product.tagline && (
-                      <p className="font-display text-base text-silver-500 italic leading-relaxed">"{product.tagline}"</p>
+                      <p className="font-display text-base text-ink-soft italic leading-relaxed">"{product.tagline}"</p>
                     )}
                     <div className="flex flex-wrap gap-2 mt-5">
                       {product.tags?.map((tag) => (
-                        <span key={tag} className="font-body text-[9px] tracking-[0.2em] uppercase text-silver-700 border border-silver-800 px-3 py-1">{tag}</span>
+                        <span key={tag} className="font-body text-[9px] tracking-[0.2em] uppercase text-ink-muted border border-line-strong px-3 py-1">{tag}</span>
                       ))}
                     </div>
                   </div>
@@ -253,15 +239,15 @@ export default function ProductDetailPage() {
                 {activeTab === 'notes' && (
                   <div className="animate-fade-in space-y-5">
                     {[
-                      { emoji: '🍯', label: 'Top Notes',   value: product.notes?.top },
-                      { emoji: '🌹', label: 'Heart Notes', value: product.notes?.heart },
-                      { emoji: '🌑', label: 'Base Notes',  value: product.notes?.base },
-                    ].filter((n) => n.value).map(({ emoji, label, value }) => (
+                      { label: 'Top Notes',   value: product.notes?.top },
+                      { label: 'Heart Notes', value: product.notes?.heart },
+                      { label: 'Base Notes',  value: product.notes?.base },
+                    ].filter((n) => n.value).map(({ label, value }) => (
                       <div key={label} className="flex gap-4">
-                        <div className="w-8 h-8 border border-silver-800 flex items-center justify-center text-sm shrink-0 mt-0.5">{emoji}</div>
+                        <div className="w-px self-stretch bg-olive-300 shrink-0" />
                         <div>
-                          <p className="font-accent text-[9px] tracking-[0.3em] text-gold-500 uppercase mb-1">{label}</p>
-                          <p className="font-body text-sm text-silver-400 leading-relaxed font-light">{value}</p>
+                          <p className="font-accent text-[10px] font-medium tracking-[0.2em] text-olive-600 uppercase mb-1">{label}</p>
+                          <p className="font-body text-sm text-ink-soft leading-relaxed">{value}</p>
                         </div>
                       </div>
                     ))}
@@ -271,8 +257,8 @@ export default function ProductDetailPage() {
                   <div className="animate-fade-in space-y-3">
                     {product.highlights?.map((h, i) => (
                       <div key={i} className="flex items-start gap-3">
-                        <span className="text-gold-500 text-sm mt-0.5 shrink-0">💫</span>
-                        <p className="font-body text-sm text-silver-400 leading-relaxed font-light">{h}</p>
+                        <span className="w-1.5 h-1.5 rounded-full bg-olive-600 mt-2 shrink-0" />
+                        <p className="font-body text-sm text-ink-soft leading-relaxed">{h}</p>
                       </div>
                     ))}
                   </div>
@@ -281,15 +267,14 @@ export default function ProductDetailPage() {
             </div>
 
             {/* Trust strip */}
-            <div className="border-t border-silver-900/50 mt-4 pt-5 grid grid-cols-3 gap-4 text-center">
+            <div className="border-t border-line mt-4 pt-5 grid grid-cols-3 gap-4 text-center">
               {[
-                { icon: '◈', label: 'Authentic Inspired' },
-                { icon: '◇', label: 'Secure Ordering' },
-                { icon: '◉', label: 'Karachi Delivery' },
-              ].map(({ icon, label }) => (
-                <div key={label} className="flex flex-col items-center gap-1.5">
-                  <span className="text-gold-500/50 text-lg">{icon}</span>
-                  <span className="font-body text-[9px] tracking-[0.15em] text-silver-700 uppercase">{label}</span>
+                { label: 'Authentic Inspired' },
+                { label: 'Secure Ordering' },
+                { label: 'Karachi Delivery' },
+              ].map(({ label }) => (
+                <div key={label} className="flex flex-col items-center">
+                  <span className="font-body text-[9px] tracking-[0.15em] text-ink-muted uppercase">{label}</span>
                 </div>
               ))}
             </div>
@@ -299,36 +284,35 @@ export default function ProductDetailPage() {
 
       {/* Related Products */}
       {related.length > 0 && (
-        <div className="border-t border-silver-900/30 mt-8 py-16 bg-dark-800">
+        <div className="border-t border-line mt-8 py-16 bg-sand">
           <div className="max-w-7xl mx-auto px-6 lg:px-12">
             <div className="mb-10">
               <p className="section-subtitle mb-2">More like this</p>
-              <h2 className="font-display text-3xl text-silver-100">You may also <em>like</em></h2>
-              <div className="gold-divider mt-3" />
+              <h2 className="font-display text-3xl text-ink [&>em]:italic [&>em]:text-olive-600">You may also <em>like</em></h2>
+              <div className="rule mt-3" />
             </div>
             <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
               {related.map((p) => (
                 <Link to={`/product/${p.id}`} key={p.id}
-                  className="group card-luxury block"
-                  onClick={() => { setSelectedSize('55ml'); setQty(1); setActiveTab('description') }}>
-                  <div className="bg-dark-700 aspect-square overflow-hidden relative">
+                  className="group block"
+                  onClick={() => { setSelectedSize('50ml'); setQty(1); setActiveTab('description') }}>
+                  <div className="bg-sand aspect-[4/5] overflow-hidden relative">
                     <img src={p.image} alt={p.name}
-                      className="w-full h-full object-contain p-8 transition-transform duration-700 group-hover:scale-105"
-                      style={{ filter: 'drop-shadow(0 8px 20px rgba(0,0,0,0.4))' }} />
-                    {p.originalPrice_55ml && p.originalPrice_55ml > p.price_55ml && (
-                      <div className="absolute top-3 left-3 bg-maroon-700/90 px-2 py-0.5">
-                        <span className="font-accent text-[8px] tracking-widest text-silver-200 uppercase">Sale</span>
+                      className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-[1.03]" />
+                    {p.originalPrice_50ml && p.originalPrice_50ml > p.price_50ml && (
+                      <div className="absolute top-3 left-3 bg-olive-600 px-2.5 py-1">
+                        <span className="font-accent text-[10px] font-medium tracking-[0.16em] text-white uppercase">Sale</span>
                       </div>
                     )}
                   </div>
-                  <div className="p-4">
+                  <div className="pt-4">
                     <span className={`category-badge-${p.category.toLowerCase()} text-[8px] mb-2 inline-block`}>{p.category}</span>
-                    <h3 className="font-display text-xl text-silver-100 group-hover:text-gold-400 transition-colors">{p.name}</h3>
-                    <p className="font-body text-xs text-silver-600 italic mt-0.5">Inspired by {p.inspiration}</p>
+                    <h3 className="font-display text-xl text-ink group-hover:text-olive-700 transition-colors">{p.name}</h3>
+                    <p className="font-body text-xs text-ink-muted italic mt-0.5">Inspired by {p.inspiration}</p>
                     <div className="flex items-baseline gap-2 mt-2">
-                      <p className="font-body text-sm text-gold-500">Rs {p.price_55ml.toLocaleString()}</p>
-                      {p.originalPrice_55ml && p.originalPrice_55ml > p.price_55ml && (
-                        <p className="font-body text-xs text-silver-700 line-through">Rs {p.originalPrice_55ml.toLocaleString()}</p>
+                      <p className="font-body text-sm text-olive-600">Rs {p.price_50ml.toLocaleString()}</p>
+                      {p.originalPrice_50ml && p.originalPrice_50ml > p.price_50ml && (
+                        <p className="font-body text-xs text-ink-muted line-through">Rs {p.originalPrice_50ml.toLocaleString()}</p>
                       )}
                     </div>
                   </div>

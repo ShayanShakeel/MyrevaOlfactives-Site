@@ -49,7 +49,7 @@ class OrderSummaryBuilder {
   build({ orderId, cartItems, customerInfo, shippingFee }) {
     const subtotal = cartItems.reduce(
       (sum, item) =>
-        sum + (item.size === '55ml' ? item.price_55ml : item.price_3ml) * item.quantity,
+        sum + (item.size === '50ml' ? item.price_50ml : item.price_3ml) * item.quantity,
       0
     )
     const total = subtotal + shippingFee
@@ -62,7 +62,7 @@ class OrderSummaryBuilder {
         image:     item.image,
         size:      item.size,
         quantity:  item.quantity,
-        price:     item.size === '55ml' ? item.price_55ml : item.price_3ml,
+        price:     item.size === '50ml' ? item.price_50ml : item.price_3ml,
       })),
       subtotal,
       shippingFee,
@@ -118,7 +118,7 @@ class OrderFacade {
     // 3. Calculate subtotal for shipping
     const subtotal = cartItems.reduce(
       (sum, item) =>
-        sum + (item.size === '55ml' ? item.price_55ml : item.price_3ml) * item.quantity,
+        sum + (item.size === '50ml' ? item.price_50ml : item.price_3ml) * item.quantity,
       0
     )
     const shippingFee = this.shippingCalc.calculate(subtotal)

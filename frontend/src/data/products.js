@@ -6,16 +6,15 @@
 const products = [
   {
     id: 1,
-    name: 'The Tyrant',
-    slug: 'the-tyrant',
+    name: 'Tyrant',
+    slug: 'tyrant',
     inspiration: 'Clive Christian Blonde Amber',
     description:
-      'Step into pure dominance with The Tyrant — a long-lasting oriental amber fragrance that radiates power, richness, and elite luxury. It opens with a bold fusion of boozy rum, citrus brightness, and warm spices, creating an intoxicating first impression. The heart unfolds into a deep blend of dried fruits, white florals, and smoky tobacco, while the base settles into a smooth, resinous mix of vanilla, tonka, and amber woods that feels warm, opulent, and addictive.',
+      'Step into pure dominance with Tyrant — a long-lasting oriental amber fragrance that radiates power, richness, and elite luxury. It opens with a bold fusion of boozy rum, citrus brightness, and warm spices, creating an intoxicating first impression. The heart unfolds into a deep blend of dried fruits, white florals, and smoky tobacco, while the base settles into a smooth, resinous mix of vanilla, tonka, and amber woods that feels warm, opulent, and addictive.',
     tagline: 'A masterpiece of amber, spice, and sweetness — crafted for those who command attention effortlessly.',
     category: 'Unisex',
     categories: ['Unisex', 'Homme'],
-    price_55ml: 4000,
-    originalPrice_55ml: 4500,
+    price_50ml: 3750,
     price_3ml: 300,
     image: '/images/theTyrant.png',
     notes: {
@@ -34,15 +33,14 @@ const products = [
   },
   {
     id: 2,
-    name: 'Oud Lantern',
-    slug: 'oud-lantern',
+    name: 'Mirage',
+    slug: 'mirage',
     inspiration: 'Ahmed Al Maghribi Marj',
     description:
-      'A rich oriental glow that feels powerful, luxurious, and deeply addictive. Oud Lantern opens with a warm burst of honeyed spice and citrus brightness, unfolds into a dense heart of rose, saffron, and woody florals, and settles into a deep, long-lasting base of oud, amber, musk, and leather.',
+      'A rich oriental glow that feels powerful, luxurious, and deeply addictive. Mirage opens with a warm burst of honeyed spice and citrus brightness, unfolds into a dense heart of rose, saffron, and woody florals, and settles into a deep, long-lasting base of oud, amber, musk, and leather.',
     tagline: 'A bold, statement-making fragrance — dark, sweet, and perfectly unisex with an elite Middle Eastern aura.',
     category: 'Homme',
-    price_55ml: 3500,
-    originalPrice_55ml: 3700,
+    price_50ml: 2700,
     price_3ml: 250,
     image: '/images/oudLantern.png',
     notes: {
@@ -60,16 +58,15 @@ const products = [
   },
   {
     id: 3,
-    name: 'Eternal Chorus',
-    slug: 'eternal-chorus',
+    name: 'Chorus',
+    slug: 'chorus',
     inspiration: 'Louis Vuitton Symphony',
     description:
-      'A radiant burst of citrus harmony that feels like pure luxury in motion. Eternal Chorus opens with a sparkling blend of juicy grapefruit and bergamot, uplifted by a touch of ginger, creating a scent that is fresh, vibrant, and effortlessly elegant.',
+      'A radiant burst of citrus harmony that feels like pure luxury in motion. Chorus opens with a sparkling blend of juicy grapefruit and bergamot, uplifted by a touch of ginger, creating a scent that is fresh, vibrant, and effortlessly elegant.',
     tagline: 'Clean, luminous, and perfectly balanced — a fragrance that feels like sunshine bottled into sophistication.',
     category: 'Unisex',
     categories: ['Unisex', 'Femme', 'Homme'],
-    price_55ml: 3200,
-    originalPrice_55ml: 3500,
+    price_50ml: 2650,
     price_3ml: 250,
     image: '/images/eternalChorus.png',
     notes: {
@@ -87,15 +84,14 @@ const products = [
   },
   {
     id: 4,
-    name: 'The Apex',
-    slug: 'the-apex',
+    name: 'Apex',
+    slug: 'apex',
     inspiration: 'Office For Men First Formulation',
     description:
-      'A bold, modern powerhouse built for confidence and success. The Apex opens with a sharp burst of citrus and ambroxan, flows into a smooth woody-amber heart with subtle florals, and settles into a clean musky base that feels powerful, fresh, and undeniably addictive.',
+      'A bold, modern powerhouse built for confidence and success. Apex opens with a sharp burst of citrus and ambroxan, flows into a smooth woody-amber heart with subtle florals, and settles into a clean musky base that feels powerful, fresh, and undeniably addictive.',
     tagline: 'A perfect blend of freshness and depth — designed to command attention wherever you go.',
     category: 'Homme',
-    price_55ml: 2500,
-    originalPrice_55ml: 2800,
+    price_50ml: 2200,
     price_3ml: 250,
     image: '/images/theApex.png',
     notes: {
@@ -113,16 +109,15 @@ const products = [
   },
   {
     id: 5,
-    name: 'Pista Potion',
-    slug: 'pista-potion',
+    name: 'Pistelle',
+    slug: 'pistelle',
     inspiration: 'Kayali Yum Pistachio Gelato',
     description:
-      'Indulge in a rich, creamy dessert fantasy with Pista Potion — a long-lasting sweet gourmand fragrance that blends nutty indulgence with fluffy sweetness. It opens with a delicious burst of pistachio, hazelnut, and citrusy freshness, melts into a soft fruity-floral heart, and settles into a dreamy base of whipped cream, marshmallow, and warm woods.',
+      'Indulge in a rich, creamy dessert fantasy with Pistelle — a long-lasting sweet gourmand fragrance that blends nutty indulgence with fluffy sweetness. It opens with a delicious burst of pistachio, hazelnut, and citrusy freshness, melts into a soft fruity-floral heart, and settles into a dreamy base of whipped cream, marshmallow, and warm woods.',
     tagline: 'A perfectly balanced mix of creamy, nutty, and sugary notes — like pistachio gelato with a luxurious twist.',
     category: 'Unisex',
     categories: ['Unisex', 'Femme', 'Homme'],
-    price_55ml: 2500,
-    originalPrice_55ml: 2800,
+    price_50ml: 1650,
     price_3ml: 250,
     image: '/images/pistaPotion.png',
     notes: {
@@ -141,16 +136,15 @@ const products = [
   },
   {
     id: 6,
-    name: 'Coco Current',
-    slug: 'coco-current',
+    name: 'Laguna',
+    slug: 'laguna',
     inspiration: 'Rasasi Hawas Tropical',
     description:
-      'A refreshing tropical escape in a bottle. Coco Current opens with cool coconut water and green freshness, flows into a creamy coconut heart with a hint of mint, and settles into a smooth woody-musky base that feels clean, beachy, and effortlessly addictive.',
+      'A refreshing tropical escape in a bottle. Laguna opens with cool coconut water and green freshness, flows into a creamy coconut heart with a hint of mint, and settles into a smooth woody-musky base that feels clean, beachy, and effortlessly addictive.',
     tagline: 'A perfect blend of fresh, sweet, and creamy — like a luxury island getaway on your skin.',
     category: 'Unisex',
     categories: ['Unisex', 'Homme'],
-    price_55ml: 2500,
-    originalPrice_55ml: 2800,
+    price_50ml: 1750,
     price_3ml: 250,
     image: '/images/cocoCurrent.png',
     notes: {
@@ -168,15 +162,14 @@ const products = [
   },
   {
     id: 7,
-    name: 'Cloud Candy',
-    slug: 'cloud-candy',
+    name: 'Fluff',
+    slug: 'fluff',
     inspiration: 'Kayali Yum Boujee Marshmallow',
     description:
-      'A dreamy sugar rush wrapped in soft clouds. Cloud Candy opens with juicy fruity sweetness and delicate florals, melts into a fluffy marshmallow heart, and settles into a creamy, sugary vanilla base that feels playful, cozy, and completely addictive.',
+      'A dreamy sugar rush wrapped in soft clouds. Fluff opens with juicy fruity sweetness and delicate florals, melts into a fluffy marshmallow heart, and settles into a creamy, sugary vanilla base that feels playful, cozy, and completely addictive.',
     tagline: 'Like strawberry milkshake, whipped cream, and marshmallows all blended into one irresistible scent.',
     category: 'Femme',
-    price_55ml: 2500,
-    originalPrice_55ml: 2800,
+    price_50ml: 1650,
     price_3ml: 250,
     image: '/images/cloudCandy.png',
     notes: {
@@ -201,8 +194,7 @@ const products = [
       'An icy blast of freshness that hits instantly. Subzero opens with crisp citrus and juicy apple, flows into a subtly sweet fruity-floral heart, and dries down into a clean musky-woody base that feels cool, fresh, and effortlessly attractive.',
     tagline: 'A perfect balance of freshness and sweetness — like stepping out of an ice-cold shower on a hot day.',
     category: 'Homme',
-    price_55ml: 2200,
-    originalPrice_55ml: 2500,
+    price_50ml: 1750,
     price_3ml: 200,
     image: '/images/subzero.png',
     notes: {
@@ -220,15 +212,14 @@ const products = [
   },
   {
     id: 9,
-    name: 'Lucent Thunder',
-    slug: 'lucent-thunder',
+    name: 'Lucent',
+    slug: 'lucent',
     inspiration: 'Dior Sauvage + LV Imagination',
     description:
-      'A powerful collision of freshness and sophistication. Lucent Thunder opens with a vibrant burst of citrus and spicy ginger, creating an instant spark of energy. The heart reveals a refined aromatic blend that feels clean, modern, and effortlessly elegant, while the base settles into a smooth woody-amber trail with deep, long-lasting warmth.',
+      'A powerful collision of freshness and sophistication. Lucent opens with a vibrant burst of citrus and spicy ginger, creating an instant spark of energy. The heart reveals a refined aromatic blend that feels clean, modern, and effortlessly elegant, while the base settles into a smooth woody-amber trail with deep, long-lasting warmth.',
     tagline: 'A fragrance built for confidence — fresh yet mysterious, bold yet refined.',
     category: 'Homme',
-    price_55ml: 2200,
-    originalPrice_55ml: 2500,
+    price_50ml: 1600,
     price_3ml: 200,
     image: '/images/lucentThunder.png',
     notes: {
@@ -247,15 +238,14 @@ const products = [
   },
   {
     id: 10,
-    name: 'Silk Romance',
-    slug: 'silk-romance',
+    name: 'Amoura',
+    slug: 'amoura',
     inspiration: "Lancôme La Nuit Trésor",
     description:
-      'Step into a world of deep romance and irresistible sweetness. Silk Romance opens with juicy pear and citrus, blooms into a rich black rose with fruity sweetness, and settles into a warm, creamy base of vanilla, caramel, and praline.',
+      'Step into a world of deep romance and irresistible sweetness. Amoura opens with juicy pear and citrus, blooms into a rich black rose with fruity sweetness, and settles into a warm, creamy base of vanilla, caramel, and praline.',
     tagline: 'Long-lasting and a compliment magnet — perfect for date nights and special occasions.',
     category: 'Femme',
-    price_55ml: 2000,
-    originalPrice_55ml: 2200,
+    price_50ml: 1500,
     price_3ml: 200,
     image: '/images/silkRomance.png',
     notes: {
@@ -269,6 +259,132 @@ const products = [
     ],
     tags: ['rose', 'vanilla', 'caramel', 'romantic', 'sweet', 'feminine'],
     dateAdded: '2026-01-10',
+    featured: false,
+  },
+  {
+    id: 11,
+    name: 'Ardor',
+    slug: 'ardor',
+    inspiration: 'Emporio Armani Stronger With You Intensely',
+    description:
+      'Ardor is a warm, sweet and spicy scent with real presence — made for cooler evenings and for anyone who wants to be remembered after they leave the room.',
+    tagline: 'Warm, spiced and magnetic — a signature for those who lead with confidence.',
+    category: 'Homme',
+    price_50ml: 2500,
+    price_3ml: 250,
+    image: '/images/ardor.png',
+    notes: { top: null, heart: null, base: null },   // TODO: add fragrance notes
+    highlights: [
+      'Warm, sweet & long-lasting',
+      'Perfect for evenings, winters & date nights',
+    ],
+    tags: ['warm', 'spicy', 'sweet', 'amber'],
+    dateAdded: '2026-12-01',
+    featured: false,
+  },
+  {
+    id: 12,
+    name: 'Noir',
+    slug: 'noir',
+    inspiration: '9PM NightOut',
+    description:
+      'Noir is a bold evening fragrance built for the night out — dark, sweet and impossible to ignore.',
+    tagline: 'Made for after dark — sweet, bold and unmistakable.',
+    category: 'Homme',
+    price_50ml: 2000,
+    price_3ml: 200,
+    image: '/images/noir.png',
+    notes: { top: null, heart: null, base: null },   // TODO: add fragrance notes
+    highlights: [
+      'Bold, sweet & compliment-friendly',
+      'Perfect for nights out & special occasions',
+    ],
+    tags: ['evening', 'sweet', 'bold', 'nightout'],
+    dateAdded: '2026-12-01',
+    featured: false,
+  },
+  {
+    id: 13,
+    name: 'Opal',
+    slug: 'opal',
+    inspiration: 'Yves Saint Laurent Black Opium',
+    description:
+      'Opal is an addictive, feminine scent with a dark sweetness — made for nights out and for anyone who likes a fragrance with attitude.',
+    tagline: 'Dark, sweet and addictive — a feminine fragrance with edge.',
+    category: 'Femme',
+    price_50ml: 1500,
+    price_3ml: 150,
+    image: '/images/opal.png',
+    notes: { top: null, heart: null, base: null },   // TODO: add fragrance notes
+    highlights: [
+      'Sweet, addictive & long-lasting',
+      'Perfect for evenings & date nights',
+    ],
+    tags: ['sweet', 'feminine', 'gourmand', 'evening'],
+    dateAdded: '2026-12-01',
+    featured: false,
+  },
+  {
+    id: 14,
+    name: 'Inferno',
+    slug: 'inferno',
+    inspiration: 'Dior Fahrenheit',
+    description:
+      'Inferno is a classic, confident masculine fragrance with a smoldering character — distinctive, timeless and unlike anything else in the collection.',
+    tagline: 'Timeless and smoldering — a classic reimagined for today.',
+    category: 'Homme',
+    price_50ml: 1800,
+    price_3ml: 200,
+    image: '/images/inferno.png',
+    notes: { top: null, heart: null, base: null },   // TODO: add fragrance notes
+    highlights: [
+      'Distinctive, classic & confident',
+      'Perfect for cooler weather & evenings',
+    ],
+    tags: ['classic', 'masculine', 'bold', 'woody'],
+    dateAdded: '2026-12-01',
+    featured: false,
+  },
+  {
+    id: 15,
+    name: 'Drift',
+    slug: 'drift',
+    inspiration: 'Armani Acqua di Giò',
+    description:
+      'Drift is a clean, fresh and breezy everyday fragrance — easy to wear, easy to love, and made for warm days.',
+    tagline: 'Fresh, clean and effortless — the everyday scent that always works.',
+    category: 'Homme',
+    price_50ml: 1500,
+    price_3ml: 150,
+    image: '/images/drift.png',
+    notes: { top: null, heart: null, base: null },   // TODO: add fragrance notes
+    highlights: [
+      'Fresh, clean & versatile',
+      'Perfect for daily wear, office & summer',
+    ],
+    tags: ['fresh', 'aquatic', 'clean', 'daily'],
+    dateAdded: '2026-01-20',
+    featured: false,
+  },
+  {
+    id: 16,
+    name: 'Belle',
+    slug: 'belle',
+    inspiration: 'Victoria\'s Secret Bombshell',
+    description:
+      'Belle is a bright, playful and feminine fragrance — sweet, confident and made to be noticed.',
+    tagline: 'Bright, feminine and confident — a scent that turns heads.',
+    category: 'Femme',
+    price_50ml: 1500,
+    price_3ml: 150,
+    image: '/images/belle.png',
+    notes: { top: null, heart: null, base: null },   // TODO: add fragrance notes
+    highlights: [
+      'Sweet, bright & feminine',
+      'Perfect for daily wear, outings & date nights',
+    ],
+    tags: ['fruity', 'floral', 'feminine', 'sweet'],
+    dateAdded: '2026-01-25',
     featured: false,
   },
 ]
