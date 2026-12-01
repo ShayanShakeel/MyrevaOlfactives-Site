@@ -26,7 +26,7 @@ export default function App() {
       <CartDrawer />
       <ToastContainer />
 
-      <div className="min-h-screen flex flex-col bg-dark-900">
+      <div className="min-h-screen flex flex-col bg-canvas">
         <Navbar />
         <main className="flex-1">
           <Routes>

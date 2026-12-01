@@ -10,30 +10,27 @@ export default function OrderConfirmationPage() {
   const mapSrc   = `https://maps.google.com/maps?q=${mapQuery}&output=embed&z=14`
 
   return (
-    <div className="bg-dark-900 min-h-screen">
+    <div className="bg-canvas min-h-screen">
 
       {/* ── Success Banner ──────────────────────────────── */}
-      <div className="bg-maroon-gradient border-b border-maroon-700/50 py-12 text-center relative overflow-hidden">
-        <div className="absolute inset-0 opacity-[0.03]"
-          style={{ backgroundImage: `url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")` }}
-        />
-        <div className="relative z-10">
-          <div className="inline-flex items-center justify-center w-16 h-16 border-2 border-gold-500/60 rounded-full mb-4 bg-dark-900/30">
-            <svg className="w-8 h-8 text-gold-400" fill="none" stroke="currentColor" strokeWidth={1.5} viewBox="0 0 24 24">
+      <div className="bg-sand border-b border-line py-14 text-center">
+        <div>
+          <div className="inline-flex items-center justify-center w-16 h-16 border border-olive-600 rounded-full mb-5 bg-surface">
+            <svg className="w-8 h-8 text-olive-600" fill="none" stroke="currentColor" strokeWidth={1.5} viewBox="0 0 24 24">
               <path strokeLinecap="round" strokeLinejoin="round" d="M4.5 12.75l6 6 9-13.5" />
             </svg>
           </div>
-          <p className="font-accent text-[10px] tracking-[0.5em] text-gold-400 uppercase mb-2">Order Placed Successfully</p>
-          <h1 className="font-display text-4xl md:text-5xl text-silver-100">
+          <p className="font-accent text-[10px] tracking-[0.24em] text-olive-600 uppercase mb-2">Order Placed Successfully</p>
+          <h1 className="font-display text-4xl md:text-5xl text-ink">
             Thank you, {order.customerInfo?.name?.split(' ')[0]}!
           </h1>
-          <p className="font-body text-silver-400 text-sm mt-3 tracking-wider">
+          <p className="font-body text-ink-soft text-sm mt-3 tracking-wider">
             Confirmation #{order.orderId}
           </p>
           {/* Status pill */}
-          <div className="inline-flex items-center gap-2 mt-4 px-4 py-1.5 border border-yellow-700/50 bg-yellow-900/20">
-            <span className="w-1.5 h-1.5 rounded-full bg-yellow-500 animate-pulse" />
-            <span className="font-accent text-[9px] tracking-[0.3em] text-yellow-500 uppercase">Pending Payment</span>
+          <div className="inline-flex items-center gap-2 mt-4 px-4 py-1.5 border border-amber-300 bg-amber-50">
+            <span className="w-1.5 h-1.5 rounded-full bg-amber-500 animate-pulse" />
+            <span className="font-accent text-[10px] font-medium tracking-[0.16em] text-amber-800 uppercase">Pending Payment</span>
           </div>
         </div>
       </div>
@@ -45,14 +42,14 @@ export default function OrderConfirmationPage() {
           <div className="lg:col-span-2 space-y-6">
 
             {/* Map */}
-            <div className="border border-silver-900 overflow-hidden">
-              <div className="bg-dark-700 px-4 py-3 border-b border-silver-900 flex items-center gap-2">
-                <svg className="w-3.5 h-3.5 text-gold-500" fill="none" stroke="currentColor" strokeWidth={2} viewBox="0 0 24 24">
+            <div className="border border-line overflow-hidden">
+              <div className="bg-surface px-4 py-3 border-b border-line flex items-center gap-2">
+                <svg className="w-3.5 h-3.5 text-olive-600" fill="none" stroke="currentColor" strokeWidth={2} viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" d="M15 10.5a3 3 0 11-6 0 3 3 0 016 0z"/>
                   <path strokeLinecap="round" strokeLinejoin="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1115 0z"/>
                 </svg>
-                <span className="font-body text-xs text-silver-500 tracking-widest uppercase">Shipping Address</span>
-                <span className="font-body text-xs text-silver-400 ml-2">{order.customerInfo?.shippingAddress}</span>
+                <span className="font-body text-xs text-ink-soft tracking-widest uppercase">Shipping Address</span>
+                <span className="font-body text-xs text-ink-soft ml-2">{order.customerInfo?.shippingAddress}</span>
               </div>
               <iframe
                 title="Shipping Location"
@@ -63,16 +60,16 @@ export default function OrderConfirmationPage() {
             </div>
 
             {/* Payment instruction */}
-            <div className="bg-dark-700 border border-maroon-700/50 p-6">
+            <div className="bg-surface border border-olive-300 p-6">
               <div className="flex items-start gap-3 mb-5">
-                <div className="w-6 h-6 border border-gold-500/50 flex items-center justify-center shrink-0 mt-0.5">
-                  <svg className="w-3 h-3 text-gold-500" fill="none" stroke="currentColor" strokeWidth={2} viewBox="0 0 24 24">
+                <div className="w-6 h-6 border border-olive-600/50 flex items-center justify-center shrink-0 mt-0.5">
+                  <svg className="w-3 h-3 text-olive-600" fill="none" stroke="currentColor" strokeWidth={2} viewBox="0 0 24 24">
                     <path strokeLinecap="round" strokeLinejoin="round" d="M12 9v3.75m-9.303 3.376c-.866 1.5.217 3.374 1.948 3.374h14.71c1.73 0 2.813-1.874 1.948-3.374L13.949 3.378c-.866-1.5-3.032-1.5-3.898 0L2.697 16.126zM12 15.75h.007v.008H12v-.008z" />
                   </svg>
                 </div>
                 <div>
-                  <p className="font-display text-xl text-silver-100 mb-1">Your order is confirmed</p>
-                  <p className="font-body text-sm text-silver-500 leading-relaxed">
+                  <p className="font-display text-xl text-ink mb-1">Your order is confirmed</p>
+                  <p className="font-body text-sm text-ink-soft leading-relaxed">
                     Transfer the funds and share a screenshot on our WhatsApp to confirm your order successfully.
                   </p>
                 </div>
@@ -81,8 +78,8 @@ export default function OrderConfirmationPage() {
               {/* Bank accounts */}
               <div className="space-y-4">
                 {order.paymentAccounts?.map((acc, i) => (
-                  <div key={i} className="border border-silver-800 p-4 bg-dark-800">
-                    <p className="font-accent text-[9px] tracking-[0.3em] text-gold-500 uppercase mb-3">
+                  <div key={i} className="border border-line-strong p-4 bg-sand">
+                    <p className="font-accent text-[9px] tracking-[0.2em] text-olive-600 uppercase mb-3">
                       Bank Account {String(i + 1).padStart(2, '0')}
                     </p>
                     <div className="grid grid-cols-2 gap-y-2 gap-x-4">
@@ -93,8 +90,8 @@ export default function OrderConfirmationPage() {
                         acc.iban && { label: 'IBAN', value: acc.iban },
                       ].filter(Boolean).map(({ label, value }) => (
                         <div key={label}>
-                          <p className="font-body text-[10px] text-silver-700 tracking-wider uppercase">{label}</p>
-                          <p className="font-body text-xs text-silver-300 mt-0.5 break-all">{value}</p>
+                          <p className="font-body text-[10px] text-ink-muted tracking-wider uppercase">{label}</p>
+                          <p className="font-body text-xs text-ink mt-0.5 break-all">{value}</p>
                         </div>
                       ))}
                     </div>
@@ -103,8 +100,8 @@ export default function OrderConfirmationPage() {
               </div>
 
               {/* WhatsApp CTA */}
-              <div className="mt-5 pt-5 border-t border-silver-800">
-                <p className="font-body text-xs text-silver-600 mb-3">
+              <div className="mt-5 pt-5 border-t border-line-strong">
+                <p className="font-body text-xs text-ink-muted mb-3">
                   Once paid, confirm your order on our WhatsApp:
                 </p>
                 <a
@@ -123,8 +120,8 @@ export default function OrderConfirmationPage() {
             </div>
 
             {/* Order details grid */}
-            <div className="bg-dark-700 border border-silver-900 p-6">
-              <h3 className="font-display text-xl text-silver-100 mb-5">Order Details</h3>
+            <div className="bg-surface border border-line p-6">
+              <h3 className="font-display text-xl text-ink mb-5">Order Details</h3>
               <div className="grid grid-cols-2 md:grid-cols-4 gap-5">
                 {[
                   { label: 'Contact',        value: order.customerInfo?.email },
@@ -133,8 +130,8 @@ export default function OrderConfirmationPage() {
                   { label: 'Billing',        value: order.customerInfo?.billingAddress },
                 ].map(({ label, value }) => (
                   <div key={label}>
-                    <p className="font-body text-[10px] text-silver-700 tracking-widest uppercase mb-1">{label}</p>
-                    <p className="font-body text-xs text-silver-400 leading-relaxed break-words">{value}</p>
+                    <p className="font-body text-[10px] text-ink-muted tracking-widest uppercase mb-1">{label}</p>
+                    <p className="font-body text-xs text-ink-soft leading-relaxed break-words">{value}</p>
                   </div>
                 ))}
               </div>
@@ -151,22 +148,22 @@ export default function OrderConfirmationPage() {
           <div className="space-y-4">
 
             {/* Items */}
-            <div className="bg-dark-700 border border-silver-900 p-5">
-              <h3 className="font-display text-lg text-silver-100 mb-4">Items Ordered</h3>
-              <div className="space-y-4 mb-5 pb-5 border-b border-silver-900">
+            <div className="bg-surface border border-line p-5">
+              <h3 className="font-display text-lg text-ink mb-4">Items Ordered</h3>
+              <div className="space-y-4 mb-5 pb-5 border-b border-line">
                 {order.items?.map((item, i) => (
                   <div key={i} className="flex items-center gap-3">
-                    <div className="relative w-12 h-12 bg-dark-600 border border-silver-900 shrink-0 flex items-center justify-center">
-                      <img src={item.image} alt={item.name} className="w-9 h-9 object-contain" />
-                      <span className="absolute -top-2 -right-2 w-5 h-5 bg-maroon-700 text-white text-[9px] flex items-center justify-center font-body">
+                    <div className="relative w-12 h-12 bg-sand border border-line shrink-0 flex items-center justify-center">
+                      <img src={item.image} alt={item.name} className="w-full h-full object-cover" />
+                      <span className="absolute -top-2 -right-2 w-5 h-5 bg-olive-600 text-white text-[9px] flex items-center justify-center font-body">
                         {item.quantity}
                       </span>
                     </div>
                     <div className="flex-1 min-w-0">
-                      <p className="font-display text-sm text-silver-200 truncate">{item.name}</p>
-                      <p className="font-body text-[10px] text-silver-600">{item.size}</p>
+                      <p className="font-display text-sm text-ink truncate">{item.name}</p>
+                      <p className="font-body text-[10px] text-ink-muted">{item.size}</p>
                     </div>
-                    <p className="font-body text-xs text-silver-400 shrink-0">
+                    <p className="font-body text-xs text-ink-soft shrink-0">
                       Rs {(item.price * item.quantity).toLocaleString()}
                     </p>
                   </div>
@@ -176,30 +173,30 @@ export default function OrderConfirmationPage() {
               {/* Totals */}
               <div className="space-y-2 text-sm">
                 <div className="flex justify-between">
-                  <span className="font-body text-silver-600">Subtotal</span>
-                  <span className="font-body text-silver-400">Rs {order.subtotal?.toLocaleString()}</span>
+                  <span className="font-body text-ink-muted">Subtotal</span>
+                  <span className="font-body text-ink-soft">Rs {order.subtotal?.toLocaleString()}</span>
                 </div>
                 <div className="flex justify-between">
-                  <span className="font-body text-silver-600">Shipping</span>
-                  <span className="font-body text-silver-400">
+                  <span className="font-body text-ink-muted">Shipping</span>
+                  <span className="font-body text-ink-soft">
                     {order.shippingFee === 0
-                      ? <span className="text-gold-500">Free</span>
+                      ? <span className="text-olive-600">Free</span>
                       : `Rs ${order.shippingFee?.toLocaleString()}`}
                   </span>
                 </div>
-                <div className="flex justify-between pt-3 border-t border-silver-900">
-                  <span className="font-accent text-[10px] tracking-[0.25em] text-silver-400 uppercase">Total</span>
-                  <span className="font-display text-xl text-gold-500">Rs {order.total?.toLocaleString()}</span>
+                <div className="flex justify-between pt-3 border-t border-line">
+                  <span className="font-accent text-[10px] tracking-[0.18em] text-ink-soft uppercase">Total</span>
+                  <span className="font-display text-xl text-olive-600">Rs {order.total?.toLocaleString()}</span>
                 </div>
-                <p className="font-body text-[10px] text-silver-700 text-right">PKR</p>
+                <p className="font-body text-[10px] text-ink-muted text-right">PKR</p>
               </div>
             </div>
 
             {/* Order ID card */}
-            <div className="bg-dark-700 border border-gold-500/30 p-5 text-center">
-              <p className="font-accent text-[9px] tracking-[0.4em] text-gold-500 uppercase mb-2">Order ID</p>
-              <p className="font-display text-2xl text-silver-100 tracking-wider">{order.orderId}</p>
-              <p className="font-body text-[10px] text-silver-700 mt-2">Keep this ID for your records</p>
+            <div className="bg-surface border border-olive-600/30 p-5 text-center">
+              <p className="font-accent text-[9px] tracking-[0.22em] text-olive-600 uppercase mb-2">Order ID</p>
+              <p className="font-display text-2xl text-ink tracking-wider">{order.orderId}</p>
+              <p className="font-body text-[10px] text-ink-muted mt-2">Keep this ID for your records</p>
             </div>
           </div>
         </div>

@@ -36,7 +36,7 @@ const useCartStore = create(
                 id:        product.id,
                 name:      product.name,
                 image:     product.image,
-                price_55ml: product.price_55ml,
+                price_50ml: product.price_50ml,
                 price_3ml:  product.price_3ml,
                 size,
                 quantity:  1,
@@ -73,7 +73,7 @@ const useCartStore = create(
       get subtotal() {
         return get().items.reduce(
           (sum, i) =>
-            sum + (i.size === '55ml' ? i.price_55ml : i.price_3ml) * i.quantity,
+            sum + (i.size === '50ml' ? i.price_50ml : i.price_3ml) * i.quantity,
           0
         )
       },

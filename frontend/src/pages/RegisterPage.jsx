@@ -32,28 +32,26 @@ export default function RegisterPage() {
   }
 
   return (
-    <div className="min-h-screen bg-dark-900 flex items-center justify-center px-6 relative overflow-hidden py-16">
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] rounded-full pointer-events-none"
-        style={{ background: 'radial-gradient(circle, rgba(139,26,26,0.1) 0%, transparent 70%)' }} />
+    <div className="min-h-screen bg-canvas flex items-center justify-center px-6 relative overflow-hidden py-16">
 
       <div className="w-full max-w-md relative z-10">
         <div className="text-center mb-12">
           <Link to="/" className="inline-block">
-            <p className="font-accent text-2xl tracking-[0.4em] text-silver-100 uppercase">Myreva</p>
-            <p className="font-display text-xs tracking-[0.6em] text-gold-500 uppercase italic">Olfactives</p>
+            <p className="font-accent text-2xl tracking-[0.22em] text-ink uppercase">Myreva</p>
+            <p className="font-display text-sm tracking-[0.12em] text-olive-600 italic">Olfactives</p>
           </Link>
         </div>
 
-        <div className="bg-dark-700 border border-silver-900 p-10">
+        <div className="bg-surface border border-line p-10">
           <div className="mb-8">
-            <p className="font-accent text-[10px] tracking-[0.4em] text-gold-500 uppercase mb-2">Join us</p>
-            <h1 className="font-display text-4xl text-silver-100">Create Account</h1>
-            <div className="gold-divider mt-4" />
+            <p className="font-accent text-[10px] tracking-[0.22em] text-olive-600 uppercase mb-2">Join us</p>
+            <h1 className="font-display text-4xl text-ink">Create Account</h1>
+            <div className="rule mt-4" />
           </div>
 
           {error && (
-            <div className="mb-6 border border-maroon-700 bg-maroon-900/20 px-4 py-3">
-              <p className="font-body text-xs text-maroon-400 tracking-wide">{error}</p>
+            <div className="mb-6 border border-danger-line bg-danger-soft px-4 py-3">
+              <p className="font-body text-xs text-danger tracking-wide">{error}</p>
             </div>
           )}
 
@@ -65,7 +63,7 @@ export default function RegisterPage() {
               { name: 'confirm',  label: 'Confirm Password',type: 'password', placeholder: '••••••••' },
             ].map(({ name, label, type, placeholder }) => (
               <div key={name}>
-                <label className="font-accent text-[10px] tracking-[0.3em] text-silver-600 uppercase block mb-2">{label}</label>
+                <label className="font-accent text-[10px] tracking-[0.2em] text-ink-muted uppercase block mb-2">{label}</label>
                 <input
                   type={type}
                   name={name}
@@ -73,7 +71,7 @@ export default function RegisterPage() {
                   onChange={handleChange}
                   placeholder={placeholder}
                   required
-                  className="input-luxury"
+                  className="field"
                 />
               </div>
             ))}
@@ -87,16 +85,16 @@ export default function RegisterPage() {
             </button>
           </form>
 
-          <div className="mt-8 pt-6 border-t border-silver-900 text-center">
-            <p className="font-body text-xs text-silver-600 tracking-wide">
+          <div className="mt-8 pt-6 border-t border-line text-center">
+            <p className="font-body text-xs text-ink-muted tracking-wide">
               Already have an account?{' '}
-              <Link to="/login" className="text-gold-500 hover:text-gold-400 transition-colors">Sign in</Link>
+              <Link to="/login" className="text-olive-600 hover:text-olive-700 transition-colors">Sign in</Link>
             </p>
           </div>
         </div>
 
         <p className="text-center mt-6">
-          <Link to="/" className="font-body text-xs text-silver-700 hover:text-silver-400 tracking-widest uppercase transition-colors">
+          <Link to="/" className="font-body text-xs text-ink-muted hover:text-ink tracking-widest uppercase transition-colors">
             ← Back to Home
           </Link>
         </p>
